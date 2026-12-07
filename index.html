@@ -1,0 +1,637 @@
+<meta charset="utf-8">
+<title>Ravi Kiran Baskaran</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Ravi Kiran Baskaran — Senior Manager, Cyber Defense at EY. SOC modernization, SIEM, SOAR and AI in security operations. Articles and papers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: SOC-console identity. Split hero (thesis + live signal funnel), then a career arc
+   that ends in a dashed "next" node, a pipeline strip, and a featured-paper writing index. */
+:root{
+  --bg:#eef2f7; --surface:#ffffff; --ink:#0c1524; --muted:#526075; --line:#d6dde8;
+  --accent:#b86e00; --accent-ink:#ffffff; --signal:#2f63ad; --crit:#c7392f; --chip:#e4eaf3;
+  --display:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;
+  --sans:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --gutter-l:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#080e18; --surface:#0e1726; --ink:#e7ecf3; --muted:#8e9bb0; --line:#1b2638;
+    --accent:#f5a524; --accent-ink:#1a1100; --signal:#6c9be0; --crit:#ff6b5e; --chip:#152033;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#080e18; --surface:#0e1726; --ink:#e7ecf3; --muted:#8e9bb0; --line:#1b2638;
+  --accent:#f5a524; --accent-ink:#1a1100; --signal:#6c9be0; --crit:#ff6b5e; --chip:#152033;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1120px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+@media (min-width:700px){.wrap{padding-left:max(32px, env(safe-area-inset-left,0px));padding-right:max(32px, env(safe-area-inset-right,0px))}}
+h1,h2,h3{text-wrap:balance}
+.label{font:500 12px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+
+/* nav */
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 15px var(--sans)}
+.mono-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:var(--ink);color:var(--bg);font:800 13px var(--display);letter-spacing:.02em}
+.navlinks{display:flex;gap:4px;align-items:center}
+.navlinks a{text-decoration:none;color:var(--muted);font-size:14px;padding:6px 10px;border-radius:6px}
+.navlinks a:hover{color:var(--ink);background:var(--chip)}
+.themebtn{margin-left:6px;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;width:36px;height:36px;cursor:pointer;display:grid;place-items:center}
+.themebtn svg{width:16px;height:16px}
+@media (max-width:1000px){.navlinks a{display:none}}
+
+/* hero */
+.hero{padding-block:64px 40px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 85% 10%, color-mix(in srgb,var(--accent) 14%,transparent), transparent 70%),
+  linear-gradient(var(--line) 1px, transparent 1px) 0 0/100% 48px;
+  mask-image:linear-gradient(to bottom, #000 0%, transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000 0%,transparent 85%);opacity:.7;pointer-events:none}
+.hero .wrap{position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:36px}}
+.hero-copy{min-width:0}
+.prompt{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px}
+.prompt .dot{width:8px;height:8px;border-radius:50%;background:#2fbf71;box-shadow:0 0 0 0 #2fbf7180;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #2fbf7166}80%,100%{box-shadow:0 0 0 8px #2fbf7100}}
+.prompt b{color:var(--ink);font-weight:500}
+.cursor{display:inline-block;width:7px;height:14px;background:var(--accent);margin-left:2px;animation:blink 1.1s steps(1) infinite;vertical-align:-2px}
+@keyframes blink{50%{opacity:0}}
+h1{font:800 clamp(40px,5.6vw,70px)/.98 var(--display);letter-spacing:-.035em;margin:22px 0 22px}
+h1 .strike{color:var(--muted);font-weight:400;position:relative;white-space:nowrap}
+h1 .strike::after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.08em;background:var(--crit);transform-origin:left;animation:strike 0.9s .5s cubic-bezier(.7,0,.3,1) both}
+@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+h1 .hl{background:linear-gradient(transparent 62%, color-mix(in srgb,var(--accent) 38%,transparent) 62%);padding:0 .06em}
+.lede{font-size:clamp(17px,1.8vw,19px);color:var(--muted);max-width:56ch;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:10px;font:500 15px var(--sans);text-decoration:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);transition:transform .15s, border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--ink)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.btn.primary:hover{border-color:var(--accent);box-shadow:0 8px 24px -10px var(--accent)}
+
+/* profile card */
+.pcard{min-width:0;max-width:440px;justify-self:end;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 30px 60px -36px color-mix(in srgb,var(--ink) 45%,transparent);transform:rotate(1.2deg);transition:transform .3s}
+.pcard:hover{transform:rotate(0deg) translateY(-3px)}
+@media (max-width:900px){.pcard{justify-self:start;transform:none}}
+.pc-band{height:92px;position:relative;background:
+  linear-gradient(135deg, color-mix(in srgb,var(--accent) 70%,var(--ink)) 0%, var(--ink) 75%);}
+.pc-band::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(color-mix(in srgb,var(--surface) 12%,transparent) 1px,transparent 1px) 0 0/22px 22px,
+  linear-gradient(90deg,color-mix(in srgb,var(--surface) 12%,transparent) 1px,transparent 1px) 0 0/22px 22px}
+.pc-band .tag{position:absolute;right:16px;top:14px;z-index:1;font:500 11px var(--mono);letter-spacing:.1em;color:#ffffffcc}
+.pc-body{padding:0 26px 22px;position:relative}
+.avatar{width:104px;height:104px;border-radius:50%;margin-top:-52px;border:4px solid var(--surface);background:var(--chip);display:grid;place-items:center;overflow:hidden;position:relative;z-index:1}
+.avatar span{font:800 34px var(--display);letter-spacing:-.02em;color:var(--ink)}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 22%;transform:scale(1.25);transform-origin:50% 30%;max-width:100%}
+.pc-name{font:800 26px/1.1 var(--display);letter-spacing:-.02em;margin:14px 0 4px}
+.pc-title{color:var(--muted);font-size:15px}
+.pc-status{display:inline-flex;align-items:center;gap:8px;margin-top:12px;font:500 12.5px var(--mono);color:var(--muted)}
+.pc-status .dot{width:8px;height:8px;border-radius:50%;background:#2fbf71;animation:ping 2s infinite}
+.pc-row{border-top:1px solid var(--line);padding:16px 26px}
+.pc-row .label{display:block;margin-bottom:10px;font-size:11px}
+.pc-creds{display:flex;flex-wrap:wrap;gap:8px}
+.pc-creds span{font:500 13px var(--sans);padding:5px 11px;border-radius:999px;background:var(--chip)}
+.pc-creds span.key{background:var(--accent);color:var(--accent-ink)}
+.pc-latest{display:flex;justify-content:space-between;align-items:center;gap:14px;text-decoration:none}
+.pc-latest b{font:600 15px/1.35 var(--sans);display:block}
+.pc-latest small{font:500 12px var(--mono);color:var(--muted)}
+.pc-latest .go{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;transition:background .15s,color .15s,border-color .15s}
+.pc-latest:hover .go{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.pc-social{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pc-social a{display:grid;place-items:center;gap:4px;padding:10px 4px;border-radius:10px;border:1px solid var(--line);text-decoration:none;font:500 12px var(--sans);color:var(--muted);transition:border-color .15s,color .15s}
+.pc-social a:hover{border-color:var(--ink);color:var(--ink)}
+.pc-social svg{width:18px;height:18px}
+
+/* facts strip */
+.facts{display:grid;grid-template-columns:repeat(4,1fr);margin-top:56px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.fact{padding:20px 22px;border-right:1px solid var(--line);min-width:0}
+.fact:last-child{border-right:0}
+.fact b{display:block;font:800 34px/1.05 var(--display);letter-spacing:-.02em}
+.fact span{font-size:13.5px;color:var(--muted)}
+@media (max-width:760px){.facts{grid-template-columns:1fr 1fr}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* sections */
+section{padding-block:88px}
+.shead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:36px}
+h2{font:800 clamp(30px,4vw,44px)/1.05 var(--display);letter-spacing:-.03em;margin:10px 0 0}
+.shead p{margin:0;color:var(--muted);max-width:44ch}
+
+/* about */
+.about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:56px}
+@media (max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px}}
+.prose{min-width:0}
+.prose p{margin:0 0 16px;font-size:17px;max-width:62ch}
+.prose p:first-child{font-size:20px;line-height:1.5;color:var(--ink)}
+.principles{display:grid;gap:12px;align-content:start}
+.principle{display:grid;grid-template-columns:auto 1fr;gap:14px;padding:18px 20px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.principle .glyph{font:500 13px var(--mono);color:var(--accent);padding-top:2px}
+.principle h3{margin:0 0 4px;font:600 16px var(--sans)}
+.principle p{margin:0;color:var(--muted);font-size:14.5px}
+
+/* pipeline */
+.pipeline{margin-top:56px;padding:26px;border:1px dashed var(--line);border-radius:16px}
+.pipeline .label{display:block;margin-bottom:16px}
+.stages{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.stage{font:500 14px var(--mono);padding:10px 14px;border-radius:10px;background:var(--chip);white-space:nowrap}
+.stage:last-child{background:var(--accent);color:var(--accent-ink)}
+.arrow-r{color:var(--muted);font-family:var(--mono)}
+
+/* timeline */
+.arc{list-style:none;margin:0;padding:0;position:relative}
+.arc::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(to bottom, transparent, var(--line) 8%, var(--line))}
+.arc>li{position:relative;display:grid;grid-template-columns:170px 1fr;gap:24px;padding:0 0 30px 40px}
+.arc>li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--muted)}
+.arc>li.now::before{border-color:var(--accent);background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.arc>li.next::before{border-style:dashed;border-color:var(--accent);background:var(--bg)}
+.arc>li.next .role{color:var(--accent)}
+.arc>li.next .card-ish{border-style:dashed;background:transparent}
+.when{font:500 13px var(--mono);color:var(--muted);padding-top:3px;font-variant-numeric:tabular-nums}
+.card-ish{min-width:0}
+.role{font:600 18px/1.3 var(--sans)}
+.org{color:var(--muted);font-weight:500}
+.arc ul{margin:8px 0 0;padding-left:18px;color:var(--muted);font-size:15px}
+.arc ul li{padding:2px 0}
+.arc .next .card-ish{border:1px dashed var(--accent);border-radius:12px;padding:14px 16px}
+.arc .next p{margin:6px 0 0;color:var(--muted);font-size:15px}
+@media (max-width:640px){.arc>li{grid-template-columns:1fr;gap:4px}}
+
+/* expertise */
+.skills{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+@media (max-width:900px){.skills{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.skills{grid-template-columns:1fr}}
+.skill{background:var(--surface);padding:22px;min-width:0}
+.skill h3{margin:0 0 14px;font:500 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.skill ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:15px}
+.skill li::before{content:"› ";color:var(--muted);font-family:var(--mono)}
+.certs{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.cert{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:14px;font-weight:500}
+.cert small{font:400 12px var(--mono);color:var(--muted)}
+.cert.key{border-color:var(--accent)}
+.cert .seal{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 10px var(--mono);background:var(--chip);color:var(--ink)}
+.cert.key .seal{background:var(--accent);color:var(--accent-ink)}
+
+/* why it matters: inverted band */
+.band{background:var(--ink);color:var(--bg)}
+.band .label{color:var(--accent)}
+.band .shead p{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.impact{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+@media (max-width:860px){.impact{grid-template-columns:1fr}}
+.imp{padding:28px 28px 8px 0;min-width:0}
+.imp+.imp{padding-left:28px;border-left:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}
+@media (max-width:860px){.imp,.imp+.imp{padding:24px 0;border-left:0;border-bottom:1px solid color-mix(in srgb,var(--bg) 18%,transparent)}}
+.imp .num{font:500 12px var(--mono);color:var(--accent)}
+.imp h3{font:800 24px/1.1 var(--display);letter-spacing:-.02em;margin:10px 0 10px}
+.imp p{margin:0;font-size:15.5px;color:color-mix(in srgb,var(--bg) 75%,transparent);max-width:40ch}
+
+/* giving back */
+.give{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media (max-width:980px){.give{grid-template-columns:1fr 1fr}}
+@media (max-width:540px){.give{grid-template-columns:1fr}}
+.offer{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:14px;background:var(--surface);border:1px solid var(--line);min-width:0}
+.offer .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent)}
+.offer .ico svg{width:20px;height:20px}
+.offer h3{margin:4px 0 0;font:600 17px var(--sans)}
+.offer p{margin:0;color:var(--muted);font-size:14.5px}
+.give-cta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:14px;border:1px dashed var(--accent)}
+.give-cta p{margin:0;font-weight:500;max-width:60ch}
+.log{list-style:none;margin:26px 0 0;padding:0;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:90px 1fr auto;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log .d{font:500 13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
+.log .w{color:var(--muted)}
+@media (max-width:560px){.log li{grid-template-columns:1fr;gap:2px}}
+
+/* platforms */
+.plats{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media (max-width:760px){.plats{grid-template-columns:1fr}}
+.plat{position:relative;display:flex;flex-direction:column;gap:12px;padding:26px;border-radius:16px;background:var(--surface);border:1px solid var(--line);min-width:0;overflow:hidden;transition:border-color .2s, transform .2s}
+.plat:hover{border-color:var(--accent);transform:translateY(-2px)}
+.plat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.plat-name{font:800 26px/1.05 var(--display);letter-spacing:-.025em;margin:0}
+.plat-kind{font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:6px;display:block}
+.plat-badge{flex:none;font:500 11.5px var(--mono);padding:5px 10px;border-radius:999px;background:var(--accent);color:var(--accent-ink);white-space:nowrap}
+.plat p{margin:0;color:var(--muted);font-size:15px;max-width:52ch}
+.plat ul{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.plat li{font:500 13px var(--sans);padding:5px 11px;border-radius:8px;background:var(--chip)}
+.plat>*:not(.mark){position:relative;z-index:1}
+.plat .mark{position:absolute;z-index:0;right:-14px;bottom:-30px;font:800 120px/1 var(--display);letter-spacing:-.05em;color:var(--ink);opacity:.045;pointer-events:none;user-select:none}
+
+/* writing */
+.featured{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end;padding:30px;border-radius:16px;text-decoration:none;background:var(--ink);color:var(--bg);margin-bottom:28px;position:relative;overflow:hidden;transition:transform .2s}
+.featured::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle, color-mix(in srgb,var(--accent) 55%,transparent), transparent 70%);opacity:.6}
+.featured:hover{transform:translateY(-3px)}
+.featured .label{color:var(--accent)}
+.featured h3{font:800 clamp(22px,2.6vw,30px)/1.15 var(--display);letter-spacing:-.02em;margin:12px 0 10px;max-width:30ch}
+.featured p{margin:0;opacity:.75;max-width:60ch}
+.featured .doi{font:500 12.5px var(--mono);opacity:.7;margin-top:14px;display:block}
+.featured .go{position:relative;z-index:1;width:52px;height:52px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:20px}
+.featured>div{position:relative;z-index:1;min-width:0}
+@media (max-width:560px){.featured{grid-template-columns:1fr}.featured .go{display:none}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:8px 15px;font:500 14px var(--sans);cursor:pointer}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tab .n{opacity:.6;margin-left:6px;font:500 12px var(--mono)}
+.pubs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:760px){.pubs{grid-template-columns:1fr}}
+.pub{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 22px;text-decoration:none;transition:border-color .15s, transform .15s;min-width:0}
+.pub:hover{border-color:var(--ink);transform:translateY(-2px)}
+.pub .meta{display:flex;justify-content:space-between;gap:10px;font:500 12px var(--mono);color:var(--muted)}
+.pub .type{letter-spacing:.08em;text-transform:uppercase}
+.pub .type.medium{color:var(--ink)} .pub .type.linkedin{color:var(--signal)} .pub .type.paper{color:var(--accent)} .pub .type.talk{color:var(--crit)}
+.pub h3{margin:0;font:600 17px/1.35 var(--sans)}
+.pub p{margin:0;color:var(--muted);font-size:14.5px}
+.pub .read{margin-top:auto;padding-top:6px;font:500 13px var(--mono);color:var(--muted);transition:color .15s}
+.pub:hover .read{color:var(--accent)}
+
+/* contact */
+.contact-card{display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center;padding:40px;border-radius:20px;border:1px solid var(--line);background:var(--surface)}
+@media (max-width:800px){.contact-card{grid-template-columns:1fr;padding:28px}}
+.contact-card h2{margin-top:0}
+.contact-card p{color:var(--muted);margin:12px 0 0;max-width:48ch}
+.contact-links{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media (max-width:800px){.contact-links{justify-content:flex-start}}
+footer{padding-block:32px 48px;color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+</style>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top"><span class="mono-mark">RKB</span><span>Ravi Kiran Baskaran</span></a>
+  <div class="navlinks">
+    <a href="#about">About</a><a href="#experience">Career</a><a href="#expertise">Expertise</a><a href="#platforms">Platforms</a><a href="#writing">Writing</a><a href="#giving-back">Giving back</a><a href="#contact">Contact</a>
+    <button class="themebtn" id="themebtn" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></button>
+  </div>
+</div></nav>
+
+<main id="top">
+  <header class="hero"><div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="prompt"><span class="dot"></span><span>whoami → <b id="eyebrow"></b></span><span class="cursor"></span></span>
+      <h1>From <span class="strike">alert volume</span><br>to <span class="hl">operational risk</span>.</h1>
+      <p class="lede" id="lede"></p>
+      <div class="cta" id="cta"></div>
+    </div>
+    <aside class="pcard" aria-label="Profile card">
+      <div class="pc-band"><span class="tag">CYBER DEFENSE</span></div>
+      <div class="pc-body">
+        <div class="avatar" id="avatar"></div>
+        <div class="pc-name" id="pc-name"></div>
+        <div class="pc-title" id="pc-title"></div>
+        <div class="pc-status"><span class="dot"></span><span id="pc-status"></span></div>
+      </div>
+      <div class="pc-row"><span class="label">Credentials</span><div class="pc-creds" id="pc-creds"></div></div>
+      <div class="pc-row"><span class="label">Latest writing</span><a class="pc-latest" id="pc-latest" target="_blank" rel="noopener"></a></div>
+      <div class="pc-row"><div class="pc-social" id="pc-social"></div></div>
+    </aside>
+  </div>
+  <div class="wrap"><div class="facts" id="facts"></div></div>
+  </header>
+
+  <section id="about"><div class="wrap">
+    <div class="shead"><div><span class="label">About</span><h2>Security operations, run like a business function</h2></div></div>
+    <div class="about-grid">
+      <div class="prose" id="about-text"></div>
+      <div class="principles" id="north"></div>
+    </div>
+    <div class="pipeline">
+      <span class="label">How I test a SOC: trace one threat end to end</span>
+      <div class="stages" id="stages"></div>
+    </div>
+  </div></section>
+
+  <section id="impact" class="band"><div class="wrap">
+    <div class="shead"><div><span class="label">Why this work matters</span><h2>Defending what everyone depends on</h2></div><p>Security operations protect the power, finance and digital services people rely on every day. These are the problems I work on.</p></div>
+    <div class="impact" id="impact-list"></div>
+  </div></section>
+
+  <section id="experience"><div class="wrap">
+    <div class="shead"><div><span class="label">Career arc</span><h2>Sixteen years, one direction</h2></div><p>From building software, to architecting security data platforms, to leading cyber defense advisory. Next: shaping security strategy at the leadership level.</p></div>
+    <ul class="arc" id="timeline"></ul>
+  </div></section>
+
+  <section id="expertise"><div class="wrap">
+    <div class="shead"><div><span class="label">Expertise</span><h2>What I bring to the table</h2></div></div>
+    <div class="skills" id="skills"></div>
+    <div class="certs" id="certs"></div>
+  </div></section>
+
+  <section id="platforms"><div class="wrap">
+    <div class="shead"><div><span class="label">Platforms</span><h2>The stack I design, deploy and modernize</h2></div><p>Hands-on depth across the platforms that run today's security operations, and the AI that is changing them.</p></div>
+    <div class="plats" id="plats"></div>
+  </div></section>
+
+  <section id="writing"><div class="wrap">
+    <div class="shead"><div><span class="label">Writing &amp; research</span><h2>Thinking out loud about the modern SOC</h2></div><p>A running series on alert fatigue, AI triage, detection coverage and IT/OT security.</p></div>
+    <div id="featured"></div>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div class="pubs" id="pubs"></div>
+  </div></section>
+
+  <section id="giving-back"><div class="wrap">
+    <div class="shead"><div><span class="label">Giving back</span><h2>Helping the next generation of defenders</h2></div><p>The security field needs more people, and more people who feel welcome in it. Here's how I can help.</p></div>
+    <div class="give" id="offers"></div>
+    <div class="give-cta"><p>Teacher, professor, student club or nonprofit? I'd be glad to help. Send me a message on LinkedIn.</p><a class="btn primary" id="give-btn" target="_blank" rel="noopener">Get in touch ↗</a></div>
+    <ul class="log" id="log" hidden></ul>
+  </div></section>
+
+  <section id="contact"><div class="wrap">
+    <div class="contact-card">
+      <div><span class="label">Contact</span><h2>Let's talk security leadership</h2><p id="contact-text"></p></div>
+      <div class="contact-links" id="contact-links"></div>
+    </div>
+  </div></section>
+</main>
+
+<footer><div class="wrap">
+  <span>© <span id="year"></span> Ravi Kiran Baskaran</span>
+  <span>Views are my own and do not represent EY.</span>
+</div></footer>
+
+<script>
+/* =====================================================================
+   EDIT YOUR CONTENT HERE — everything on the page is driven by PROFILE.
+   ===================================================================== */
+const PROFILE = {
+  eyebrow: "Senior Manager, Cyber Defense @ EY",
+  card: {
+    name: "Ravi Kiran Baskaran",
+    title: "Senior Manager, Cyber Defense · EY",
+    status: "Open to mentoring, teaching & helping",
+    photo: "photo.jpg",   // headshot next to this file; set "" to show initials instead
+    initials: "RKB"
+  },
+  lede: "I lead cyber defense and SOC modernization work at EY: AI-powered security operations, risk-based alerting, and practical ways to reduce analyst fatigue and improve cyber resilience.",
+
+  links: {
+    linkedin: "https://www.linkedin.com/in/ravikiranbaskaran/",
+    medium:   "https://medium.com/@ravi.baskaran1987",
+    x:        "https://x.com/ravikiranbaskar",
+    scholar:  "https://zenodo.org/search?q=creators.name%3A%22Baskaran%2C%20Ravi%20Kiran%22",
+    email:    "",          // [TODO] add the address you want public; the email block stays hidden until then
+    resumePdf:""           // [TODO] put resume.pdf next to this file and set "resume.pdf"; button hidden until then
+  },
+
+  facts: [
+    { value: "16 yrs", label: "In technology, since 2010" },
+    { value: "13 yrs", label: "In security data & SOC" },
+    { value: "11",     label: "Articles, posts & papers" },
+    { value: "CISSP",  label: "Plus Splunk Certified Architect" }
+  ],
+
+  about: [
+    "I'm a Senior Manager in EY's Cybersecurity practice, focused on cyber defense: security operations, detection engineering, SIEM and SOAR, and putting AI to work for SOC teams.",
+    "My path runs from software engineering to architecting security data platforms, then into advisory at Deloitte and EY. That background shapes how I lead. I care whether a detection actually fires, whether a case can be reproduced, and whether the security work maps to real business and operational risk.",
+    "My focus now is broader security leadership: helping executives make better risk decisions and building security programs that hold up. This site collects my thinking along the way: articles, research and the conversations I'm having with the security community."
+  ],
+
+  northStar: [
+    { title: "Risk over volume", text: "Measure the SOC by the decisions it gets right, not the alerts it processes. Tie detection to asset criticality and business impact." },
+    { title: "Prove it end to end", text: "Test the investigation, not just the verdict. Fresh data, a detection that fires, a case you can reproduce." },
+    { title: "AI with analysts in the loop", text: "Automate the repetitive work so people can focus on the threats that matter." }
+  ],
+
+  pipeline: ["Behavior", "Telemetry", "Detection", "Workflow", "Analyst-ready case"],
+
+  next: { role: "Security leadership at the executive level", text: "Helping executives and boards turn cyber defense into business resilience, bringing SOC-level rigor to enterprise-wide security strategy." },
+
+  experience: [
+    { when: "Jul 2026 — Now", role: "Senior Manager, Cybersecurity", org: "EY",
+      points: [
+        "Lead cyber defense and SOC modernization engagements: SIEM, SOAR and AI-assisted triage.",
+        "Advise clients on Next-Gen SIEM, CrowdStrike Falcon and AI security, including AI Detection and Response."
+      ] },
+    { when: "Jan 2020 — Jun 2026", role: "Manager, Cybersecurity", org: "EY · St. Louis",
+      points: [
+        "Delivered security operations and SIEM engagements for enterprise clients."
+      ] },
+    { when: "Jan 2019 — Jan 2020", role: "Advisory Specialist Master (Manager)", org: "Deloitte", points: [] },
+    { when: "Aug 2016 — Jan 2019", role: "Advisory Specialist Senior", org: "Deloitte", points: [] },
+    { when: "Aug 2013 — Jul 2016", role: "Splunk Architect", org: "Monsanto · St. Louis",
+      points: [
+        "Architected big-data solutions for security, compliance, root-cause analysis and business intelligence.",
+        "Led Splunk implementation and standardization across the enterprise."
+      ] },
+    { when: "Mar 2010 — Aug 2013", role: "Senior Software Engineer", org: "LTI (Larsen & Toubro Infotech) · Chennai", points: [] }
+  ],
+
+  skills: [
+    { group: "Security operations", items: ["SOC modernization","Agentic SOC","AI-powered L1/L2 triage","Risk-based prioritization","Incident response"] },
+    { group: "Platforms", items: ["CrowdStrike Falcon","Splunk","Next-Gen SIEM","Google SecOps","Elastic","SOAR & automation"] },
+    { group: "Detection & intel", items: ["Detection engineering","Coverage validation","Threat intelligence","Cyber data lakes"] },
+    { group: "Industry & leadership", items: ["IT/OT security","Power & utilities","Operational risk","Client advisory","Team leadership"] }
+  ],
+
+  certs: [
+    { name: "CISSP", note: "ISC2", key: true },
+    { name: "Splunk Certified Architect", note: "Splunk", key: true },
+    { name: "Splunk Implementation Fundamentals", note: "2019" },
+    { name: "CSAM", note: "IAITAM" },
+    { name: "Anna University", note: "Education" }
+  ],
+
+  /* Platforms: one card each. badge and mark are optional. */
+  platforms: [
+    { name: "CrowdStrike", kind: "Falcon platform", mark: "CS",
+      text: "Designing detection and response on the Falcon platform, from endpoint telemetry through Next-Gen SIEM to automated response workflows.",
+      tags: ["Falcon EDR", "Falcon Next-Gen SIEM", "LogScale", "Fusion SOAR", "Falcon Guardian (AIDR)", "Detection content"] },
+    { name: "Splunk", kind: "SIEM & SOAR", badge: "Certified Architect", mark: "SPL",
+      text: "Working with Splunk since 2013: enterprise architecture, data onboarding and standardization, Enterprise Security use cases and SOAR automation.",
+      tags: ["Enterprise Security", "Splunk SOAR", "Architecture", "Data onboarding", "SPL detections"] },
+    { name: "Next-Gen SIEM", kind: "SOC modernization", mark: "NG",
+      text: "Moving SOCs from legacy SIEM to cloud-native, data-lake-backed platforms, with coverage validated end to end and costs under control.",
+      tags: ["SIEM migration", "Cyber data lakes", "Google SecOps", "Elastic", "Coverage validation"] },
+    { name: "AI Security", kind: "AI for and of the SOC", mark: "AI",
+      text: "Putting AI to work in the SOC through agentic triage and investigation, and securing the AI itself: discovering AI use, protecting agents at runtime and responding to AI threats with AI Detection and Response (AIDR).",
+      tags: ["AIDR", "CrowdStrike Falcon Guardian", "Agentic SOC", "AI-powered L1/L2 triage", "Analyst-in-the-loop", "AI governance"] }
+  ],
+
+  /* Writing: type is "paper", "medium", "linkedin" or "talk". Newest first.
+     Set featured: true on one item to show it as the large card. */
+  writing: [
+    { type: "paper", featured: true, title: "Why SOC Teams Are Drowning in Alerts: A Practical Framework for AI-Powered Triage and SOC Modernization", venue: "White paper · Zenodo", date: "Jun 2026",
+      summary: "A practical framework for prioritization, automation and AI-powered triage in the security operations center.",
+      doi: "10.5281/zenodo.20734123", url: "https://doi.org/10.5281/zenodo.20734123" },
+    { type: "medium", title: "Threat Intelligence Is Not Detection Coverage: Closing the Loop in the Modern SOC", date: "Nov 2026",
+      summary: "Most SOCs don't fail for lack of intelligence, telemetry or automation. They fail in the handoffs between them.",
+      url: "https://medium.com/@ravi.baskaran1987/threat-intelligence-is-not-detection-coverage-closing-the-loop-in-the-modern-soc-2eb8193654df" },
+    { type: "linkedin", title: "A threat intel feed is not detection coverage. An AI verdict is not an investigation.", date: "Nov 2026",
+      summary: "How SOC leaders can test one priority threat end to end, from telemetry to analyst-ready case.",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7527006011229028352/" },
+    { type: "medium", title: "Why Context Is the Missing Layer in SOC Triage", date: "Oct 2026",
+      summary: "Most alerts aren't useless. They're incomplete without user, asset, threat and business context.",
+      url: "https://medium.com/@ravi.baskaran1987/why-context-is-the-missing-layer-in-soc-triage-eed424c678c1" },
+    { type: "medium", title: "IT/OT SOC Modernization for Power & Utilities: Moving from Alert Volume to Operational Risk", date: "Jul 2026",
+      summary: "Cybersecurity in utilities isn't just an IT problem. It's an operational risk problem.",
+      url: "https://medium.com/@ravi.baskaran1987/it-ot-soc-modernization-for-power-utilities-moving-from-alert-volume-to-operational-risk-64f91a189dcb" },
+    { type: "linkedin", title: "Cybersecurity in power and utilities is an operational risk challenge", date: "Jul 2026",
+      summary: "Why an IT/OT SOC must connect security work to asset criticality, operational zones, reliability and safety.",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7483891763364155392/" },
+    { type: "medium", title: "From Alert Volume to Risk-Based SOC Operations", date: "Jun 2026",
+      summary: "The future SOC uses context, automation and AI-assisted investigation to focus on what matters.",
+      url: "https://medium.com/@ravi.baskaran1987/from-alert-volume-to-risk-based-soc-operations-8b73fc874c5b" },
+    { type: "medium", title: "AI-Powered L1/L2 Triage: Helping SOC Analysts Focus on What Matters", date: "Jun 2026",
+      summary: "Using AI to reduce repetitive investigation work and give analysts a better-informed starting point.",
+      url: "https://medium.com/@ravi.baskaran1987/ai-powered-l1-l2-triage-helping-soc-analysts-focus-on-what-matters-7fcb718c7174" },
+    { type: "linkedin", title: "Alert fatigue is not a volume issue. It's a triage issue.", date: "Jun 2026",
+      summary: "Alert understanding, enrichment, evidence collection, prioritization and analyst-in-the-loop decisions.",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7474573825821573121/" },
+    { type: "medium", title: "Why SOC Teams Are Drowning in Alerts — and What We Can Do About It", date: "Jun 2026",
+      summary: "Why alert fatigue remains one of the biggest challenges in security operations, and how to get out of it.",
+      url: "https://medium.com/@ravi.baskaran1987/why-soc-teams-are-drowning-in-alerts-and-what-we-can-do-about-it-48ef077347c0" },
+    { type: "linkedin", title: "Security teams don't have a visibility problem anymore. They have a prioritization problem.", date: "Jun 2026",
+      summary: "Kicking off the series on alert fatigue and SOC modernization.",
+      url: "https://www.linkedin.com/feed/update/urn:li:activity:7472666557907742721/" }
+  ],
+
+  contactText: "Whether you're a security leader modernizing a SOC, a university building a cybersecurity program, a teacher who wants a guest speaker, or a student figuring out where to start, reach out. I'm happy to help.",
+
+  /* Why this work matters: the public-interest case for the work. */
+  impact: [
+    { title: "Critical infrastructure", text: "Power grids and utilities now face IT/OT threats that can become outages and safety incidents. I help security teams connect detection to operational risk, asset criticality and safety." },
+    { title: "Overloaded defenders", text: "Security teams can't hire their way out of alert overload. I publish practical, open frameworks for risk-based alerting and AI-powered triage so any SOC can focus on real threats." },
+    { title: "AI-speed attacks", text: "Attackers now use AI to move at machine speed, and AI systems are themselves a new attack surface. I work on AI-assisted defense and on detecting and responding to threats against AI." }
+  ],
+
+  /* Giving back: what you offer. log is a list of things you've actually done; it stays hidden while empty. */
+  community: {
+    offers: [
+      { who: "Colleges & universities", text: "Guest lectures, curriculum input on SOC and detection engineering, capstone mentoring and research collaboration on AI in security operations." },
+      { who: "Students & kids", text: "Cyber safety and career talks for schools, help for student clubs and capture-the-flag teams, and a friendly first conversation for anyone curious about security." },
+      { who: "Early-career defenders", text: "Mentoring SOC analysts and engineers on detection, investigation and the path into security leadership." },
+      { who: "Open knowledge", text: "My frameworks and white papers are published openly so any team, school or nonprofit can use them for free." }
+    ],
+    log: [
+      // [TODO] Add real activities, newest first, e.g.
+      // { date: "2026", what: "Guest lecture: AI in the SOC", where: "University name" },
+      // { date: "2025", what: "Mentored 5 analysts into detection engineering roles", where: "EY" },
+    ]
+  }
+};
+
+/* ===================== rendering (no need to edit) ===================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P = PROFILE, L = P.links;
+const ext = 'target="_blank" rel="noopener"';
+
+$("eyebrow").textContent = P.eyebrow;
+$("lede").textContent = P.lede;
+$("cta").innerHTML = `
+  <a class="btn primary" href="#writing">Read my work →</a>
+  <a class="btn" href="${esc(L.linkedin)}" ${ext}>LinkedIn ↗</a>
+  ${L.resumePdf ? `<a class="btn" href="${esc(L.resumePdf)}" ${ext}>Résumé ↗</a>` : `<a class="btn" href="${esc(L.medium)}" ${ext}>Medium ↗</a>`}`;
+$("facts").innerHTML = P.facts.map(s => `<div class="fact"><b>${esc(s.value)}</b><span>${esc(s.label)}</span></div>`).join("");
+$("about-text").innerHTML = P.about.map(p => `<p>${esc(p)}</p>`).join("");
+$("north").innerHTML = P.northStar.map((n, i) => `<div class="principle"><span class="glyph">0${i+1}</span><div><h3>${esc(n.title)}</h3><p>${esc(n.text)}</p></div></div>`).join("");
+$("stages").innerHTML = P.pipeline.map((s, i) => `${i ? '<span class="arrow-r">→</span>' : ''}<span class="stage">${esc(s)}</span>`).join("");
+
+$("timeline").innerHTML =
+  (P.next ? `<li class="next"><div class="when">Next</div><div class="card-ish"><div class="role">${esc(P.next.role)}</div><p>${esc(P.next.text)}</p></div></li>` : "") +
+  P.experience.map((e, i) => `
+  <li class="${i === 0 ? "now" : ""}"><div class="when">${esc(e.when)}</div>
+  <div class="card-ish"><div class="role">${esc(e.role)} <span class="org">· ${esc(e.org)}</span></div>
+  ${e.points.length ? `<ul>${e.points.map(p => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div></li>`).join("");
+
+$("skills").innerHTML = P.skills.map(g => `<div class="skill"><h3>${esc(g.group)}</h3><ul>${g.items.map(i => `<li>${esc(i)}</li>`).join("")}</ul></div>`).join("");
+$("certs").innerHTML = P.certs.map(c => `<span class="cert${c.key ? " key" : ""}"><span class="seal">${esc(c.name.replace(/[^A-Z]/g, "").slice(0, 3) || "✓")}</span>${esc(c.name)}${c.note ? `<small>${esc(c.note)}</small>` : ""}</span>`).join("");
+
+$("plats").innerHTML = P.platforms.map(p => `
+  <article class="plat">
+    <div class="plat-top"><div><h3 class="plat-name">${esc(p.name)}</h3><span class="plat-kind">${esc(p.kind)}</span></div>
+    ${p.badge ? `<span class="plat-badge">${esc(p.badge)}</span>` : ""}</div>
+    <p>${esc(p.text)}</p>
+    <ul>${p.tags.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+    ${p.mark ? `<span class="mark" aria-hidden="true">${esc(p.mark)}</span>` : ""}
+  </article>`).join("");
+
+$("impact-list").innerHTML = P.impact.map((m, i) => `<div class="imp"><span class="num">0${i + 1}</span><h3>${esc(m.title)}</h3><p>${esc(m.text)}</p></div>`).join("");
+
+const GICON = [
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="3"/><path d="M5 21v-2a7 7 0 0 1 14 0v2"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l6-6M14 4l6 6-8 8-6-6z"/></svg>',
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>'
+];
+$("offers").innerHTML = P.community.offers.map((o, i) => `<div class="offer"><span class="ico">${GICON[i % GICON.length]}</span><h3>${esc(o.who)}</h3><p>${esc(o.text)}</p></div>`).join("");
+$("give-btn").href = L.linkedin;
+if (P.community.log.length){
+  $("log").innerHTML = P.community.log.map(a => `<li><span class="d">${esc(a.date)}</span><span>${esc(a.what)}</span><span class="w">${esc(a.where || "")}</span></li>`).join("");
+  $("log").hidden = false;
+}
+
+const F = P.writing.find(w => w.featured);
+if (F) $("featured").innerHTML = `
+  <a class="featured" href="${esc(F.url)}" ${ext}>
+    <div><span class="label">Featured ${esc(F.type === "paper" ? "white paper" : F.type)} · ${esc(F.date)}</span>
+    <h3>${esc(F.title)}</h3><p>${esc(F.summary)}</p>${F.doi ? `<span class="doi">DOI ${esc(F.doi)}</span>` : ""}</div>
+    <span class="go">↗</span></a>`;
+
+const TYPES = { all: "All", medium: "Medium", linkedin: "LinkedIn", paper: "Papers", talk: "Talks" };
+const LABEL = { paper: "Paper", medium: "Medium", linkedin: "LinkedIn", talk: "Talk" };
+const CTA = { paper: "Read the paper →", medium: "Read on Medium →", linkedin: "View on LinkedIn →", talk: "Watch →" };
+function renderPubs(filter){
+  const items = P.writing.filter(w => (filter === "all" ? !w.featured : w.type === filter));
+  $("pubs").innerHTML = items.map(w => `
+    <a class="pub" href="${esc(w.url)}" ${ext}>
+      <div class="meta"><span class="type ${esc(w.type)}">${esc(LABEL[w.type] || w.type)}</span><span>${esc(w.date)}</span></div>
+      <h3>${esc(w.title)}</h3><p>${esc(w.summary)}</p>
+      <span class="read">${CTA[w.type] || "Open →"}</span></a>`).join("") || `<p style="color:var(--muted)">Nothing here yet.</p>`;
+  document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.f === filter)));
+}
+$("tabs").innerHTML = Object.entries(TYPES)
+  .filter(([k]) => k === "all" || P.writing.some(w => w.type === k))
+  .map(([k, v]) => `<button class="tab" id="tab-${k}" role="tab" data-f="${k}">${v}<span class="n">${k === "all" ? P.writing.length : P.writing.filter(w => w.type === k).length}</span></button>`).join("");
+$("tabs").addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) renderPubs(b.dataset.f); });
+renderPubs("all");
+
+$("contact-text").textContent = P.contactText;
+$("contact-links").innerHTML = `
+  ${L.email ? `<a class="btn primary" href="mailto:${esc(L.email)}">${esc(L.email)}</a>` : ""}
+  <a class="btn${L.email ? "" : " primary"}" href="${esc(L.linkedin)}" ${ext}>Connect on LinkedIn ↗</a>
+  <a class="btn" href="${esc(L.medium)}" ${ext}>Medium ↗</a>
+  ${L.x ? `<a class="btn" href="${esc(L.x)}" ${ext}>X ↗</a>` : ""}
+  <a class="btn" href="${esc(L.scholar)}" ${ext}>Publications ↗</a>`;
+$("year").textContent = new Date().getFullYear();
+
+/* profile card */
+const C = P.card;
+$("avatar").innerHTML = C.photo ? `<img src="${esc(C.photo)}" alt="${esc(C.name)}">` : `<span>${esc(C.initials)}</span>`;
+$("pc-name").textContent = C.name;
+$("pc-title").textContent = C.title;
+$("pc-status").textContent = C.status;
+$("pc-creds").innerHTML = P.certs.filter(c => c.note !== "Education").slice(0, 3)
+  .map(c => `<span class="${c.key ? "key" : ""}">${esc(c.name.replace("Splunk Implementation Fundamentals", "Splunk Implementation"))}</span>`).join("");
+const latest = P.writing.find(w => w.type === "medium") || P.writing[0];
+$("pc-latest").href = latest.url;
+$("pc-latest").innerHTML = `<span><b>${esc(latest.title)}</b><small>${esc(LABEL[latest.type])} · ${esc(latest.date)}</small></span><span class="go">↗</span>`;
+const ICON = {
+  linkedin: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05C20.6 8.65 21 11.2 21 14.5V21h-4v-5.8c0-1.4 0-3.2-1.95-3.2S12.8 13.5 12.8 15.1V21H9z"/></svg>',
+  medium: '<svg viewBox="0 0 24 24" fill="currentColor"><ellipse cx="7" cy="12" rx="6" ry="6"/><ellipse cx="17" cy="12" rx="3" ry="5.6"/><ellipse cx="22" cy="12" rx="1.1" ry="5"/></svg>',
+  x: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg>',
+  paper: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></svg>'
+};
+$("pc-social").innerHTML = [
+  ["linkedin", "LinkedIn", L.linkedin], ["medium", "Medium", L.medium], ["x", "X", L.x], ["paper", "Papers", L.scholar]
+].filter(s => s[2]).map(([k, n, u]) => `<a href="${esc(u)}" ${ext} aria-label="${n}">${ICON[k]}${n}</a>`).join("");
+
+/* theme toggle */
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch {}
+$("themebtn").addEventListener("click", () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch {}
+});
+
+</script>
