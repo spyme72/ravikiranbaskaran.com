@@ -1,0 +1,45 @@
+name: Sync Medium articles
+
+# Daily check of the Medium RSS feed. New articles are added to the
+# writing list in index.html through a pull request for review.
+on:
+  schedule:
+    - cron: "17 13 * * *"   # daily, 13:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Add new Medium articles to index.html
+        id: sync
+        run: |
+          python3 .github/scripts/sync_medium.py | tee sync.log
+          echo "summary<<EOF" >> "$GITHUB_OUTPUT"
+          cat sync.log >> "$GITHUB_OUTPUT"
+          echo "EOF" >> "$GITHUB_OUTPUT"
+          rm sync.log
+
+      - name: Open pull request
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/medium-sync
+          delete-branch: true
+          commit-message: "Add new Medium articles to writing list"
+          title: "Add new Medium articles to writing list"
+          body: |
+            New articles found in the Medium RSS feed:
+
+            ```
+            ${{ steps.sync.outputs.summary }}
+            ```
+
+            Review the summaries, then merge to publish them on the site.
+            Add the matching LinkedIn post to the list by hand if you want it shown.
+          add-paths: index.html
